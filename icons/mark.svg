@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Tessera">
+  <!-- Tessera: a mosaic of glossy tiles with the last tile about to drop into its socket (original artwork, Silverlight DevTech). -->
+  <defs><linearGradient id="ts-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a434d"/><stop offset="1" stop-color="#0b1f24"/></linearGradient></defs>
+  <g transform="translate(0 0) scale(1)">
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="url(#ts-bg)"/>
+  <rect x="9" y="11" width="14" height="14" rx="3.5" fill="#ff6b5e"/><rect x="11" y="13" width="10" height="3.5" rx="1.75" fill="#ffffff" opacity="0.35"/>
+  <rect x="25" y="11" width="14" height="14" rx="3.5" fill="#ffc94d"/><rect x="27" y="13" width="10" height="3.5" rx="1.75" fill="#ffffff" opacity="0.35"/>
+  <rect x="9" y="27" width="14" height="14" rx="3.5" fill="#2ee6c5"/><rect x="11" y="29" width="10" height="3.5" rx="1.75" fill="#ffffff" opacity="0.35"/>
+  <rect x="25" y="27" width="14" height="14" rx="3.5" fill="#4db8ff"/><rect x="27" y="29" width="10" height="3.5" rx="1.75" fill="#ffffff" opacity="0.35"/>
+  <rect x="41" y="27" width="14" height="14" rx="3.5" fill="#a77bff"/><rect x="43" y="29" width="10" height="3.5" rx="1.75" fill="#ffffff" opacity="0.35"/>
+  <rect x="9" y="43" width="14" height="14" rx="3.5" fill="#ff7ac8"/><rect x="11" y="45" width="10" height="3.5" rx="1.75" fill="#ffffff" opacity="0.35"/>
+  <rect x="25" y="43" width="14" height="14" rx="3.5" fill="#9be564"/><rect x="27" y="45" width="10" height="3.5" rx="1.75" fill="#ffffff" opacity="0.35"/>
+  <rect x="41" y="43" width="14" height="14" rx="3.5" fill="#ff9f43"/><rect x="43" y="45" width="10" height="3.5" rx="1.75" fill="#ffffff" opacity="0.35"/>
+  <rect x="41.75" y="11.75" width="12.5" height="12.5" rx="3" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.5" stroke-dasharray="3 2.2"/>
+  <rect x="45" y="5" width="14" height="14" rx="3.5" fill="#000000" opacity="0.25" transform="translate(1.5 2.5)"/>
+  <rect x="45" y="5" width="14" height="14" rx="3.5" fill="#2ee6c5" stroke="#f2fbf9" stroke-width="1.2"/><rect x="47" y="7" width="10" height="3.5" rx="1.75" fill="#ffffff" opacity="0.45"/>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest an idea or improvement for Tessera.
+title: "[Feature]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / use case
+      description: What would make the game more fun or easier to play?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: input
+    id: version
+    attributes:
+      label: Game version
+      description: Shown in the footer and the pause menu, e.g. 1.0.0.
+      placeholder: "1.0.0"

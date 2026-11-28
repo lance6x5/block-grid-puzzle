@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://abacus.jasoncameron.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Tessera: Place the pieces. Clear the lines. Take your time. | A Silverlight DevTech game</title>
+  <meta name="description" content="Tessera is a free, relaxing block puzzle for kids and grown-ups: drag colourful pieces onto an 8x8 grid, fill rows and columns to clear them, and chain combos. No timer, works offline, no ads.">
+  <meta name="author" content="Silverlight DevTech">
+  <meta name="copyright" content="© 2026 Silverlight DevTech">
+  <meta name="theme-color" content="#0b1f24">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="Tessera: Place the pieces. Clear the lines. Take your time.">
+  <meta property="og:description" content="A relaxing 8x8 block puzzle for the whole family.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.base.css">
+  <link rel="stylesheet" href="./shared/install.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="arcade">
+    <header class="arcade-header">
+      <a class="btn btn-back" id="more-games" href="https://lance6x5.github.io/" aria-label="More games (Silverlight DevTech homepage)">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="btn-back-label">More games</span>
+      </a>
+      <h1 class="brand"><img src="./icons/logo-dark.svg" alt="Tessera" width="144" height="40"></h1>
+      <div class="controls">
+        <div class="mode-toggle" role="group" aria-label="Difficulty">
+          <button type="button" id="mode-kid" aria-pressed="true">Kid</button>
+          <button type="button" id="mode-pro" aria-pressed="false">Pro</button>
+        </div>
+        <button type="button" class="btn btn-icon" id="btn-help" aria-label="How to play" title="How to play">?</button>
+        <button type="button" class="btn btn-icon" id="btn-mute" aria-label="Mute" aria-pressed="false" title="Mute (all arcade games)">♪</button>
+        <button type="button" class="btn btn-icon" id="btn-pause" aria-label="Pause" title="Pause (P)">II</button>
+      </div>
+    </header>
+
+    <main class="stage" id="stage">
+      <button type="button" class="btn undo-btn" id="btn-undo" aria-label="Undo last move" title="Undo (U)" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 7 4.5 11.5 9 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 11.5h9a5 5 0 0 1 0 10h-2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Undo</span><span class="undo-count">3</span></button>
+      <canvas id="game" tabindex="0" role="img" aria-label="Tessera block puzzle. Drag one of the three pieces onto the 8 by 8 grid, or pick a piece with keys 1 to 3, move it with the arrow keys and place it with Space or Enter; fill a whole row or column to clear it."></canvas>
+      <noscript><p class="noscript">Tessera needs JavaScript to run.</p></noscript>
+    </main>
+
+    <footer class="arcade-footer">
+      <p class="studio-credit">
+        <img src="./icons/silverlight-mark.svg" alt="" width="16" height="16">
+        <span>A Silverlight DevTech project</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>© 2026 Silverlight DevTech</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://github.com/lance6x5/block-grid-puzzle/blob/main/LICENSE.md">Noncommercial license</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://lance6x5.github.io/">More apps</a>
+      </p>
+      <div class="footer-meta">
+        <span data-version>Tessera v1.0.0</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-feedback></span>
+        <span class="sep" aria-hidden="true" hidden>·</span>
+        <span id="visits" aria-live="polite" hidden></span>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "block-grid-puzzle",
+  "private": true,
+  "description": "Tessera: Place the pieces. Clear the lines. Take your time. A Silverlight DevTech game. Zero dependencies, no build step; this file only marks .js files as ES modules for `node --test`.",
+  "type": "module",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "author": "Silverlight DevTech",
+  "scripts": {
+    "test": "node --test"
+  }
+}
