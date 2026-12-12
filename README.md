@@ -2,7 +2,7 @@
 
 # Tessera
 
-**Place the pieces. Clear the lines. Take your time.** A relaxing drag-and-drop block puzzle for kids and grown-ups. Fit colourful pieces onto an 8x8 grid; fill a whole row or column and it clears away. There's no timer, so kids can take their time while grown-ups chase big combos.
+**Place the pieces. Clear the lines. Take your time.** A relaxing drag-and-drop block puzzle for kids and grown-ups, set as a Byzantine mosaic. Fit pieces of glass smalti onto an 8x8 mosaic floor; fill a whole row or column and it clears away in a flash of gold leaf. There's no timer, so kids can take their time while grown-ups chase big combos.
 
 A **Silverlight DevTech** project · © 2026 Silverlight DevTech. Source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE.md).
 
@@ -16,7 +16,7 @@ _Repository: `block-grid-puzzle`. Game 5 of the Family Arcade._
 
 ## How to play
 
-You always have 3 pieces. Drag one onto the grid: a see-through ghost shows exactly where it will land and snaps to the squares, and any rows or columns it would complete light up. When all 3 pieces are used you get 3 new ones. Pieces never fall and can't be rotated. The game ends only when **none** of your remaining pieces fit anywhere; the board then says "No room for any piece!".
+You always have 3 pieces. Drag one onto the grid: a see-through outline shows exactly where it will land, and any rows or columns it would complete glow gold. Let go close to a spot where the piece fits and it snaps in; drop it where it can't go and it slides back to the tray. When all 3 pieces are used you get 3 new ones. Pieces never fall and can't be rotated. The game ends only when **none** of your remaining pieces fit anywhere; the board then says "No room for any piece!".
 
 | | Keyboard | Touch / mouse |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ You always have 3 pieces. Drag one onto the grid: a see-through ghost shows exac
 - **Chain combo**: clear lines on turns in a row and the line points are multiplied: x2 on the second turn, x3 on the third... A turn that clears nothing ends the chain.
 - **Board clear**: +300 when the whole grid is empty after a clear.
 
-Bigger combos get bigger particle bursts, more screen shake, a rising chime and labels like "Double!" or "Combo x3".
+Bigger combos get more gold-leaf chips, a little screen shake, a rising chime and labels like "Double!" or "Combo x3". A ribbon on the floor's border shows the chain ("Clear again for x2", "Combo x2 · next x3"), and the first time in a game that your score passes your saved best, the ribbon turns gold and says "New best score!".
 
 ### Kid Mode vs. Pro Mode
 
@@ -55,7 +55,10 @@ How to Play opens automatically on your first visit and any time from the **?** 
 - On touch screens the dragged piece is lifted above your finger so it is never hidden.
 - Responsive layout: tray under the board in portrait, beside it in landscape; crisp on high-DPI screens.
 - Works offline after the first visit (great for car trips) and can be installed as an app: an **Install app** button appears in the header when your browser supports it (on iPhone/iPad it shows the Share > Add to Home Screen steps).
-- Respects `prefers-reduced-motion` (gentler shake, fewer particles).
+- Light and dark themes (warm limestone / candlelit basilica) that follow the device setting.
+- Respects `prefers-reduced-motion`: lines clear instantly, with no gold-leaf flash, shake, flying chips or bobbing.
+- Screen-reader announcements (a polite live region) for picking up pieces, points, clears, combos, undo, a new best and game over.
+- Light haptic taps on phones that support vibration (off when the sound is muted).
 - Kid-safe: no ads, no accounts, no links out except the homepage, feedback and license links.
 
 ## Run locally
@@ -85,14 +88,15 @@ GitHub Pages serves the `main` branch root as-is (`.nojekyll` is present). Every
 
 | Path | What it is |
 | --- | --- |
-| `index.html`, `style.css` | The game page (with the Kid Mode Undo button) and its game-specific styles |
-| `game.js` | Layout, drag/tap/keyboard input, rendering, effects, sound, saving and wiring to the kit |
+| `index.html`, `style.css` | The game page (with the Kid Mode Undo button) and its styles: the light and dark colour tokens that both the page and the canvas use, fonts, dialogs |
+| `game.js` | Layout, drag/tap/keyboard input, mosaic rendering, effects, sound, saving and wiring to the kit |
 | `logic.js` | Pure game rules: piece catalogue and deals, fitting, line clearing, scoring, game over, undo, save/restore (unit-tested) |
 | `arcade.config.js` | Per-game kit configuration (id, brand, version, repo, colours, How to Play text) |
 | `version.js` | The version shown in the footer and pause menu |
-| `shared/` | The **Family Arcade kit** (unchanged copy): `arcade.js`, `install.js` + `install.css`, `audio.js`, `scores.js`, `input.js`, `ui.js`, `fx.js`, `engine.js`, `feedback.js`, `visits.js` |
+| `shared/` | The **Family Arcade kit** (copy; 1.1.0 fixes a "null" line on the game-over screen in `ui.js`): `arcade.js`, `install.js` + `install.css`, `audio.js`, `scores.js`, `input.js`, `ui.js`, `fx.js`, `engine.js`, `feedback.js`, `visits.js` |
 | `style.base.css` | Kit base styles (header, dialogs, footer) |
-| `sw.js`, `manifest.json`, `icons/` | PWA files |
+| `fonts/` | Cinzel and Alegreya Sans (woff2, SIL Open Font License; see THIRD-PARTY-NOTICES.md) |
+| `sw.js`, `manifest.json`, `icons/` | PWA files; `icons/meander.svg` is the key-pattern border of the dialogs |
 | `tests/` | `logic.test.mjs` (game), `kit.test.mjs`, `helpers.mjs`, `smoke.mjs` (kit) |
 
 ### Adding a piece
@@ -129,7 +133,7 @@ Tessera follows [Semantic Versioning](https://semver.org/):
 - **MINOR**: new features (new pieces, modes, options).
 - **PATCH**: bug fixes.
 
-The current version is shown in the footer and the pause menu ("Tessera v1.0.0"). All changes are listed in [CHANGELOG.md](CHANGELOG.md).
+The current version is shown in the footer and the pause menu ("Tessera v1.1.0"). All changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
@@ -139,7 +143,7 @@ Tessera is **source-available**, not open source in the OSI sense. It is license
 - **Commercial use needs a separate license:** this includes selling it, hosting it as a paid service, or using it inside a business product. Commercial licenses are available from Silverlight DevTech; to ask, open a [GitHub issue on this repo](https://github.com/lance6x5/block-grid-puzzle/issues).
 - **Redistribution:** anyone who shares a copy must keep [LICENSE.md](LICENSE.md) and its `Required Notice:` line.
 
-There are no third-party dependencies; all code, art and sound are original.
+There are no third-party code dependencies; all code, art and sound are original. The two typefaces (Cinzel and Alegreya Sans) are included under the SIL Open Font License; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## Trademarks
 

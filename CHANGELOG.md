@@ -6,6 +6,30 @@ All notable changes to Tessera are documented here. The format is based on
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-11
+
+### Changed
+
+- A new look: the board is now a Byzantine mosaic floor. Empty squares are small stone tesserae set in visible grout, the pieces are glass smalti in lapis, terracotta, ochre, verdigris, porphyry and gold leaf with slightly hand-cut edges and a glassy sheen, the floor has a border of gold tesserae, and the score sits in a panel framed with a key pattern. Headings and the score use Cinzel, everything else Alegreya Sans (both stored with the game, so it still works offline).
+- Tessera now has a light theme (warm limestone) and a dark theme (a candlelit basilica in deep umber and gold). It follows your device's light or dark setting.
+- Cleared lines flash to gold leaf that catches the light as it runs along the line, then the tiles lift away. With reduced motion turned on in your device settings the line simply clears, with no flash, shake or flying chips.
+- Drops are more forgiving: let go of a piece close to a spot where it fits and it snaps in. A piece you drop where it can't go slides back to its place in the tray instead of jumping there.
+- The chain bonus is explained where it happens: a ribbon on the floor's border says "Clear again for x2", then "Combo x2 · next x3".
+- On a new game an empty floor tells you what to do first ("Place your first piece").
+- How to Play is shorter, shows the touch controls first on phones and tablets, lists gestures as plain words, and keeps the "Let's play!" button in reach while you scroll.
+- The "No room for any piece" message now sits on a framed plaque over the dimmed floor; in Kid Mode the Undo button glows until you choose.
+- The score counts up to its new value, and a placed piece settles into the floor with a small press.
+
+### Added
+
+- A "New best score!" moment in the middle of a game: the first time your score passes your saved best, the ribbon turns gold, the score panel catches the light and a short chime plays (once per game).
+- Light haptic taps on phones that support vibration: a tap when a piece is set, a stronger one on clears and a new best. The sound switch turns them off too.
+- Screen readers now hear what happens: the piece you pick up, points scored, lines cleared, combos, new pieces, undo, a new best and "No room for any piece".
+
+### Fixed
+
+- The game-over screen showed the word "null" above the score when you didn't set a new high score.
+
 ## [1.0.0] - 2026-11-27
 
 ### Added
@@ -26,5 +50,6 @@ All notable changes to Tessera are documented here. The format is based on
 - Studio credit in the footer (Silverlight DevTech mark, copyright, license link and "More apps" link), a "More games" link in the header, `LICENSE.md` (PolyForm Noncommercial 1.0.0), README License and Trademarks sections.
 - Built on the Family Arcade kit (`shared/`, unchanged), with plain-Node unit tests (piece fitting, line clearing, combo scoring, game-over detection, undo, save/restore) and a dependency-free headless-browser smoke test.
 
-[Unreleased]: https://github.com/lance6x5/block-grid-puzzle/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/lance6x5/block-grid-puzzle/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/lance6x5/block-grid-puzzle/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/lance6x5/block-grid-puzzle/releases/tag/v1.0.0

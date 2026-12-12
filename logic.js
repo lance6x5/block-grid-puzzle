@@ -382,3 +382,71 @@ export function deserialize(obj) {
   if (history.some((h) => !h)) return null;
   return { mode: obj.mode, ...base, undoLeft: obj.undoLeft, history: obj.undoLeft ? history.slice(-obj.undoLeft) : [] };
 }
+
+// ---------------------------------------------------------------- drag + feedback helpers
+
+/**
+ * Magnetic drop target for a dragged piece whose top-left sits at the fractional cell (fr, fc).
+ * Tries the nearest whole cell first, then the neighbouring cells within `radius` cells, and
+ * returns the closest position where the piece fits, or null. Keeps drops crisp without
+ * pixel-perfect aim.
+ */
+export function snapTarget(board, piece, fr, fc, radius = 0.85) {
+  if (!piece) return null;
+  // Slightly over an edge (up to 3/4 of a cell) counts as at the edge; further out is no drop.
+  const maxR = SIZE - piece.h;
+  const maxC = SIZE - piece.w;
+  if (fr < -0.75 || fc < -0.75 || fr > maxR + 0.75 || fc > maxC + 0.75) return null;
+  fr = Math.max(0, Math.min(maxR, fr));
+  fc = Math.max(0, Math.min(maxC, fc));
+  const r0 = Math.round(fr);
+  const c0 = Math.round(fc);
+  let best = null;
+  let bestD = Infinity;
+  for (let dr = -1; dr <= 1; dr++) {
+    for (let dc = -1; dc <= 1; dc++) {
+      const r = r0 + dr;
+      const c = c0 + dc;
+      const d = Math.hypot(r - fr, c - fc);
+      if (d > radius && !(dr === 0 && dc === 0)) continue;
+      if (d < bestD && canPlace(board, piece, r, c)) {
+        best = [r, c];
+        bestD = d;
+      }
+    }
+  }
+  return best;
+}
+
+/** One-line chain hint for the HUD ('' when no chain is running). */
+export function streakHint(streak) {
+  if (!streak) return '';
+  if (streak === 1) return 'Clear again for x2';
+  return `Combo x${streak} · next x${streak + 1}`;
+}
+
+const PIECE_NAMES = {
+  dot: 'single square',
+  i2: '2-square bar',
+  i3: '3-square bar',
+  i4: '4-square bar',
+  i5: '5-square bar',
+  l3: 'small corner',
+  o2: '2 by 2 square',
+  o3: '3 by 3 block',
+  r23: '2 by 3 block',
+  l4: 'L shape',
+  j4: 'J shape',
+  t4: 'T shape',
+  s4: 'S shape',
+  z4: 'Z shape',
+  l5: 'big corner'
+};
+
+/** Plain-words name of a piece for screen-reader announcements ("3-square bar, upright"). */
+export function describePiece(piece) {
+  if (!piece) return '';
+  const base = PIECE_NAMES[piece.name] || 'piece';
+  if (/^i\d$/.test(piece.name)) return `${base}, ${piece.h > piece.w ? 'upright' : 'flat'}`;
+  return base;
+}

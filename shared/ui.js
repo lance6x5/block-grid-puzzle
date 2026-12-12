@@ -220,8 +220,10 @@ export function createUI({ config, scores, audio, store = null }) {
     go.title.textContent = isNew ? 'New high score!' : title;
     go.d.classList.toggle('is-new', !!isNew);
     const modeLabel = mode === 'pro' ? 'Pro Mode' : 'Kid Mode';
+    // replaceChildren() would print a null child as the text "null", so leave it out.
+    const celebrate = isNew ? [el('p', { class: 'celebrate', 'aria-hidden': 'true', text: '★ ★ ★' })] : [];
     go.body.replaceChildren(
-      isNew ? el('p', { class: 'celebrate', 'aria-hidden': 'true', text: '★ ★ ★' }) : null,
+      ...celebrate,
       el('dl', { class: 'score-list' },
         el('dt', { text: 'Score' }), el('dd', { class: 'big', text: String(score) }),
         el('dt', { text: `Best (${modeLabel})` }), el('dd', { text: best === null || best === undefined ? '—' : String(best) }),

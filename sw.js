@@ -7,7 +7,7 @@
 // Cross-origin requests (e.g. the anonymous visit counter) are never cached or intercepted.
 
 const GAME_ID = 'block-grid-puzzle';
-const CACHE_VERSION = '1.0.0';
+const CACHE_VERSION = '1.1.0';
 const CACHE_PREFIX = `familyArcade-${GAME_ID}-`;
 const CACHE = `${CACHE_PREFIX}v${CACHE_VERSION}`;
 
@@ -38,9 +38,15 @@ const ASSETS = [
   './icons/favicon.svg',
   './icons/maskable.svg',
   './icons/silverlight-mark.svg',
+  './icons/meander.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './icons/maskable-512.png'
+  './icons/maskable-512.png',
+  './fonts/cinzel-latin-600-normal.woff2',
+  './fonts/cinzel-latin-700-normal.woff2',
+  './fonts/alegreya-sans-latin-400-normal.woff2',
+  './fonts/alegreya-sans-latin-500-normal.woff2',
+  './fonts/alegreya-sans-latin-700-normal.woff2'
 ];
 
 self.addEventListener('install', (event) => {

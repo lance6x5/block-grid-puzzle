@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import {
   SIZE, PIECES, POOLS, UNDO_PER_GAME, ALL_CLEAR_BONUS, parseShape, rotations, pieceIds, mulberry32, randomPiece,
   emptyBoard, idx, canPlace, place, fitPositions, pieceFits, clampPos, nearestFit, findFullLines, lineCells, clearLines, previewLines,
-  linePoints, scoreMove, comboLabel, dealTray, isStuck, newGame, applyMove, canUndo, undo, serialize, deserialize
+  linePoints, scoreMove, comboLabel, dealTray, isStuck, newGame, applyMove, canUndo, undo, serialize, deserialize,
+  snapTarget, streakHint, describePiece
 } from '../logic.js';
 
 /** Build a board from 8 strings ('#' filled, '.' empty). */
@@ -128,27 +129,27 @@ test('applyMove scores, clears, tracks the combo and refills the tray', () => {
   rows[1] = '#######.';
   rows[7] = '.......#';
   let s = { ...newGame('pro', mulberry32(1)), board: board(rows), tray: ['i2-0', 'dot-0', 'i3-0'] };
-  const r1 = applyMove(s, 0, 0, 6, mulberry32(2));
-  assert.equal(r1.n, 1);
-  assert.deepEqual(r1.lines.rows, [0]);
-  assert.equal(r1.points, 2 + 10);
-  assert.equal(r1.streak, 1);
-  assert.equal(r1.cleared.length, 8);
-  assert.deepEqual(r1.state.tray, [null, 'dot-0', 'i3-0']);
-  const r2 = applyMove(r1.state, 1, 1, 7, mulberry32(2));
-  assert.equal(r2.n, 1, 'second consecutive clear');
-  assert.equal(r2.streak, 2);
-  assert.equal(r2.points, 1 + 10 * 2);
-  assert.equal(r2.allClear, false);
-  const r3 = applyMove(r2.state, 2, 5, 0, mulberry32(3));
-  assert.equal(r3.streak, 0, 'a move without a clear breaks the chain');
-  assert.equal(r3.refilled, true);
-  assert.equal(r3.state.tray.filter(Boolean).length, 3);
-  assert.equal(r3.state.score, 12 + 21 + 3);
-  assert.equal(r3.state.bestStreak, 2);
-  assert.equal(r3.state.lines, 2);
-  assert.equal(r3.state.moves, 3);
-  assert.equal(applyMove(r3.state, 0, 9, 9), null, 'illegal move');
+  const move1 = applyMove(s, 0, 0, 6, mulberry32(2));
+  assert.equal(move1.n, 1);
+  assert.deepEqual(move1.lines.rows, [0]);
+  assert.equal(move1.points, 2 + 10);
+  assert.equal(move1.streak, 1);
+  assert.equal(move1.cleared.length, 8);
+  assert.deepEqual(move1.state.tray, [null, 'dot-0', 'i3-0']);
+  const move2 = applyMove(move1.state, 1, 1, 7, mulberry32(2));
+  assert.equal(move2.n, 1, 'second consecutive clear');
+  assert.equal(move2.streak, 2);
+  assert.equal(move2.points, 1 + 10 * 2);
+  assert.equal(move2.allClear, false);
+  const move3 = applyMove(move2.state, 2, 5, 0, mulberry32(3));
+  assert.equal(move3.streak, 0, 'a move without a clear breaks the chain');
+  assert.equal(move3.refilled, true);
+  assert.equal(move3.state.tray.filter(Boolean).length, 3);
+  assert.equal(move3.state.score, 12 + 21 + 3);
+  assert.equal(move3.state.bestStreak, 2);
+  assert.equal(move3.state.lines, 2);
+  assert.equal(move3.state.moves, 3);
+  assert.equal(applyMove(move3.state, 0, 9, 9), null, 'illegal move');
 });
 
 test('all-clear bonus', () => {
@@ -260,4 +261,39 @@ test('restore rejects missing, corrupt or foreign saves', () => {
   assert.equal(deserialize({ ...good, score: -5 }), null);
   assert.equal(deserialize({ ...good, undoLeft: 3 }), null, 'pro cannot have undos');
   assert.equal(deserialize({ ...good, history: [{}] }), null);
+});
+
+// ---------------------------------------------------------------- drag + feedback helpers
+
+test('snapTarget: exact spot, magnetic snap to a nearby fit, and no snap from too far away', () => {
+  const b = board([
+    '##......',
+    '##......',
+    EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY
+  ]);
+  const sq = PIECES['o2-0'];
+  assert.deepEqual(snapTarget(b, sq, 4, 4), [4, 4], 'free spot is used as-is');
+  assert.deepEqual(snapTarget(b, sq, 0.3, 1.4), [0, 2], 'blocked spot snaps to the nearest fit');
+  assert.deepEqual(snapTarget(b, sq, 6.4, 6.4), [6, 6], 'rounds to the nearest cell');
+  assert.deepEqual(snapTarget(b, sq, 6.7, 6.6), [6, 6], 'a little off the edge snaps back inside');
+  assert.equal(snapTarget(b, sq, 8, 3), null, 'well off the board is no drop');
+  const full = board(['########', '########', '########', '########', '########', '########', '########', '#######.']);
+  assert.equal(snapTarget(full, sq, 6, 6), null, 'nowhere to go');
+  assert.equal(snapTarget(full, PIECES['dot-0'], 5.2, 5.2), null, 'the only gap is too far away to snap to');
+  assert.deepEqual(snapTarget(full, PIECES['dot-0'], 6.6, 6.7), [7, 7]);
+  assert.equal(snapTarget(b, null, 0, 0), null);
+});
+
+test('streakHint explains the chain', () => {
+  assert.equal(streakHint(0), '');
+  assert.equal(streakHint(1), 'Clear again for x2');
+  assert.equal(streakHint(3), 'Combo x3 · next x4');
+});
+
+test('describePiece gives every piece a plain name', () => {
+  for (const p of Object.values(PIECES)) assert.ok(describePiece(p).length > 3, p.id);
+  assert.equal(describePiece(PIECES['i3-0']), '3-square bar, flat');
+  assert.equal(describePiece(PIECES['i3-1']), '3-square bar, upright');
+  assert.equal(describePiece(PIECES['o2-0']), '2 by 2 square');
+  assert.equal(describePiece(null), '');
 });
